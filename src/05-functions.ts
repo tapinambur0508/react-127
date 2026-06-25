@@ -31,3 +31,7 @@ function calculateTax(price: number, tax: number = 20): number {
 
 calculateTax(200);
 calculateTax(200, 15);
+
+function hello(): void {
+  console.log("Hello");
+}
