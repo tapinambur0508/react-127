@@ -1,4 +1,5 @@
 import CatInfo from "./components/CatInfo/CatInfo";
+import TagManager from "./components/TagManager/TagManager";
 
 import CATS from "./cats.json";
 
@@ -28,11 +29,24 @@ function App() {
 
   return (
     <>
-      <h1>Cat Books</h1>
+      {/* <h1>Cat Books</h1> */}
 
-      {CATS.map((cat) => (
+      {/* {CATS.map((cat) => (
         <CatInfo key={cat.id} cat={cat} />
-      ))}
+      ))} */}
+
+      {/* <CatInfo 
+        available // available={true}
+        // available={false} 
+        image="https://cataas.com/cat/says/Hello"
+        name={"Mr. Whiskerson"} 
+        email={"whiskerson@catmail.com"} 
+        age={3} 
+      /> */}
+
+      <h1>Tag Manager</h1>
+
+      <TagManager />
     </>
   );
 }
