@@ -1,0 +1,44 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button } from "antd";
+import css from "./TaskForm.module.css";
+
+import { createTask } from "../../services/taskService";
+
+interface TaskFormProps {
+  onSuccess: () => void;
+}
+
+export default function TaskForm({ onSuccess }: TaskFormProps) {
+  const queryClient = useQueryClient();
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: createTask,
+    onSuccess: (createTask, payload) => {
+      console.log({ createTask, payload });
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      onSuccess();
+    },
+    onError: (error) => {
+      console.error(error);
+    },
+  });
+
+  const handleSubmit = (formData: FormData) => {
+    const text = formData.get("text") as string;
+
+    mutate({ text });
+  };
+
+  return (
+    <form className={css.form} action={handleSubmit}>
+      <label className={css.label}>
+        Task text
+        <textarea name="text" className={css.input} rows={5} />
+      </label>
+
+      <Button htmlType="submit" type="primary" loading={isPending}>
+        Create
+      </Button>
+    </form>
+  );
+}
