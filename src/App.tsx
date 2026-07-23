@@ -1,26 +1,33 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Button, Spin } from "antd";
+import { useDebouncedCallback } from "use-debounce";
+
 import TaskList from "./components/TaskList/TaskList";
 import Modal from "./components/Modal/Modal";
 import TaskForm from "./components/TaskForm/TaskForm";
-import { getTasks } from "./services/taskService";
+import SearchBox from "./components/SearchBox/SearchBox";
+
+import { useTasks } from "./queries/task";
+
+import { useModalControl } from "./hooks/useModalControl";
+
 import css from "./App.module.css";
 
 function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [search, setSearch] = useState("");
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  const { isModalOpen, openModal, closeModal } = useModalControl();
 
-  const tasksQ = useQuery({
-    queryKey: ["tasks"],
-    queryFn: () => getTasks(),
-  });
+  const tasksQ = useTasks(search);
+
+  const handleSearch = useDebouncedCallback((search: string) => {
+    setSearch(search);
+  }, 1000);
 
   return (
     <div className={css.container}>
       <header className={css.header}>
+        <SearchBox onSearch={handleSearch} />
         <Button htmlType="button" type="primary" onClick={openModal}>
           Create task
         </Button>

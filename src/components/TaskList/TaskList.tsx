@@ -1,39 +1,24 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button, Checkbox } from "antd";
-import type { Task } from "../../types/task";
-import css from "./TaskList.module.css";
 
-import { deleteTask, updateTask } from "../../services/taskService";
+import { useDeleteTask, useUpdateTask } from "../../queries/task";
+
+import type { Task } from "../../types/task";
+
+import css from "./TaskList.module.css";
 
 interface TaskListProps {
   tasks: Task[];
 }
 
 export default function TaskList({ tasks }: TaskListProps) {
-  const queryClient = useQueryClient();
-
-  const deleteTaskM = useMutation({
-    mutationFn: deleteTask,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["tasks"] });
-    },
-    onError: (error) => {
-      console.error(error);
-    },
-  });
-
-  const updateTaskM = useMutation({
-    mutationFn: updateTask,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["tasks"] });
-    },
-    onError: (error) => {
-      console.error(error);
-    },
-  });
+  const deleteTaskM = useDeleteTask();
+  const updateTaskM = useUpdateTask();
 
   const handleDelete = (taskId: Task["id"]) => {
-    deleteTaskM.mutate(taskId);
+    deleteTaskM.mutate(taskId, {
+      onSuccess: () => null,
+      onError: (error) => null,
+    });
   };
 
   const handleComplete = (taskId: Task["id"], completed: boolean) => {
